@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Maryam Eldamalawy">
+  <meta name="description" content="Home page for Arabic store">
+  <title>Home - Arabia & Beyond</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="active">Home</a>
+  <a href="products1.html">Products 1</a>
+  <a href="products2.html">Products 2</a>
+  <a href="products3.html">Products 3</a>
+  <a href="products4.html">Products 4</a>
+  <a href="cart.html">Cart</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="hero">
+  <h1>Arabia <span>&</span> Beyond</h1>
+  <p>Authentic Arabic and Middle Eastern Products</p>
+</div>
+
+<main>
+  <h2>Featured Products</h2>
+
+  <section class="products-grid">
+    <div class="product-card">
+      <img src="images/arabic coffee.jpg" alt="Arabic Coffee">
+      <h3>Arabic Coffee</h3>
+      <p>Traditional Arabic coffee blend.</p>
+      <p class="price">$12.99</p>
+      <button onclick="addToCartHome({name:'Arabic Coffee',price:12.99,image:'images/arabic coffee.jpg'})">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="images/mejdool dates.jpg" alt="Medjool Dates">
+      <h3>Medjool Dates</h3>
+      <p>Sweet Palestinian dates.</p>
+      <p class="price">$9.49</p>
+      <button onclick="addToCartHome({name:'Medjool Dates',price:9.49,image:'images/mejdool dates.jpg'})">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="images/za'atar.jpg" alt="Za'atar">
+      <h3>Za'atar</h3>
+      <p>Traditional thyme blend.</p>
+      <p class="price">$5.89</p>
+      <button onclick="addToCartHome({name:'Za\\'atar',price:5.89,image:'images/za\\'atar.jpg'})">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="images/halva pistachio.jpg" alt="Pistachio Halva">
+      <h3>Pistachio Halva</h3>
+      <p>Sweet tahini halva with pistachios.</p>
+      <p class="price">$6.25</p>
+      <button onclick="addToCartHome({name:'Pistachio Halva',price:6.25,image:'images/halva pistachio.jpg'})">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="images/oil olive .jpg" alt="Extra Virgin Olive Oil">
+      <h3>Extra Virgin Olive Oil</h3>
+      <p>Cold-pressed premium olive oil.</p>
+      <p class="price">$14.99</p>
+      <button onclick="addToCartHome({name:'Extra Virgin Olive Oil',price:14.99,image:'images/oil olive .jpg'})">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast">✓ Added to cart!</div>
+
+<footer>
+  <p>&copy; 2025 Arabia & Beyond</p>
+</footer>
+
+<script>
+function addToCartHome(item) {
+  var cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(item);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  var toast = document.getElementById("toast");
+  toast.classList.add("show");
+  setTimeout(function(){ toast.classList.remove("show"); }, 2000);
+}
+</script>
+
+</body>
+</html>
