@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table,td,input[type="button"],input[type="text"]{border:solid black 2px;font-size:xx-small;}
+.division{float:left;border:solid black 2px;background-color:purple;color:white;margin:2px;padding:1px;font-size:small;width:800px;}
+th{text-align:center;background:black; color:white;padding:4px;}
+div.v0{ width:100%;}
+div.v1{ float:none; ;margin:0px auto;width:max-content}
+textarea,input[type="text"]{border:solid 5px black;font-size:small;font-weight: bold;}
+input[type="submit"],input[type="button"]{border: 5px solid black;font-weight: bold;}
+input[type="submit"] {
+  background-color: darkgreen; /* Green */
+  color: white;
+  font-size:xx-small
+}
+input[type="submit"]:active{background:black}
+textarea{font-family: 'Courier New', Courier, monospace;}
+</style>
+<title>SHOPPING CART MANAGER</title>
+<script>
+const getJSONString = function(obj) { return JSON.stringify(obj, null, 2);}
+</script>
+</head>
+<body style="font-size:xx-small;font-family: monospace;background:rgb(0,0,0)">
+<div class="v0"><div class="v1">
+	<div class="division" style="font-size:1.5em;text-align:center;background:black; color:white;">SHOPPING CART MANAGER</div>
+	<br style="clear:both">
+	<div class="division">
+		<form method="get" action="ADDITEM">
+		<div style="border: solid 3px black;float:left;padding:5px">
+        USERID:<input type="text" size="4" name="userid" />		<!-- INPUT1 -->
+		ITEM ID:<input type="text"  size="4" name="itemid"	/>	<!-- INPUT2 -->
+		QTY:<input type="text" size="4" name="quantity" />
+		</div>
+		<div style="padding:5px;border: solid 3px purple">
+		<input type="submit" value="ADD ITEM TO CART" />
+		<input type="button" value="CLEAR" />
+		</div>
+		</form>
+	</div>
+	<br style="clear:both">
+    <div class="division" style="background:gray">
+		<form>
+		<div style="border: solid 3px black;float:left;padding:5px">
+        USERID:<input type="text" size="4" />
+		ITEMID:<input type="text"  size="4" />
+		</div>
+		<div style="padding:5px;border: solid 3px purple">
+		NAME:<input type="text"  size="4" />
+		QTY:<input type="text" size="4" />
+		PRICE:<input type="text" size="4"/>
+        SUBTOTAL:<input type="text" size="4" />
+		<input type="button" value="VIEW CART ITEM" />
+		<input type="button" value="CLEAR" />
+		</div>
+		</form>
+	</div>
+	<br style="clear:both">
+	<div class="division">
+		<form method="get" action="GETGRANDTOTAL">
+		<div style="border: solid 3px black;float:left;padding:5px">
+		USERID:<input type="text" size="4" name="userid"/>
+        CART TOTAL COST:<input type="text" size="10" />
+		</div>
+		<div style="padding:5px;border: solid 3px purple">
+		<input type="submit" value="CART COST"  />
+		<input type="button" value="CLEAR" />
+		</div>
+		</form>
+	</div>
+	<br style="clear:both">
+	<div class="division">
+		<form method="get" action="DELITEM">
+		<div style="border: solid 3px black;float:left;padding:5px">
+		USERID:<input type="text" size="4" name="userid" /> 		<!-- INPUT1 -->
+		ITEM ID:<input  type="text" size="4" name="itemid" /> 	<!--INPUT2 -->
+		</div>
+		<div style="padding:5px;border: solid 3px purple">
+		<input type="submit" value="DEL CART ITEM" />
+		<input type="submit" value="EMPTY CART"  formaction="DELCART"/>
+		<input type="button" value="CLEAR" />
+		</div>
+		</form>
+	</div>
+		<br style="clear:both">
+	<div class="division" style="background:gray">
+		<form style="float:left;width:80%" method="get" action="VIEWCART">
+		<textarea id="viewcartx" style="float:left;width:740px" cols="20" rows="4"></textarea><br>
+		<div style="text-align:center">
+		USERID:<input type="text" name="userid" />
+		<input type="submit" value="VIEW CART" />
+		<input type="button" value="CLEAR"/>
+		</div>
+		</form>
+	</div>
+</div>
+</div>
+</body>
+</html>
